@@ -1,0 +1,208 @@
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 1 -nworst 1 -delay_type max -sort_by slack.
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (lin64) Build 3671981 Fri Oct 14 04:59:54 MDT 2022
+| Date         : Thu Sep  3 19:18:56 2026
+| Host         : csews189 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing -max_paths 1
+| Design       : design_1_wrapper
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -44.139ns  (required time - arrival time)
+  Source:                 design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/slv_reg17_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/axi_rdata_reg[30]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        54.036ns  (logic 19.100ns (35.347%)  route 34.936ns (64.653%))
+  Logic Levels:           49  (CARRY4=43 LUT3=1 LUT5=2 LUT6=2 MUXF7=1)
+  Clock Path Skew:        0.020ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.832ns = ( 12.832 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.941ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1182, routed)        1.647     2.941    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/s00_axi_aclk
+    SLICE_X36Y63         FDRE                                         r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/slv_reg17_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X36Y63         FDRE (Prop_fdre_C_Q)         0.518     3.459 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/slv_reg17_reg[1]/Q
+                         net (fo=5, routed)           0.685     4.144    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/carry_init/lut_a1/I0
+    SLICE_X37Y63         LUT5 (Prop_lut5_I0_O)        0.149     4.293 f  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/carry_init/lut_a1/LUT5/O
+                         net (fo=2, routed)           0.617     4.911    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/carry_init/P[0]
+    SLICE_X38Y63         LUT3 (Prop_lut3_I0_O)        0.332     5.243 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/carry_init/lut_b/O
+                         net (fo=1, routed)           0.000     5.243    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/carry_init/P_star
+    SLICE_X38Y63         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     5.619 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/carry_init/carry/CO[3]
+                         net (fo=4, routed)           0.784     6.403    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[6].carry_gen/carry_0[0]
+    SLICE_X38Y64         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396     6.799 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[6].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.828     7.627    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[12].carry_gen/carry_0[0]
+    SLICE_X38Y65         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396     8.023 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[12].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.837     8.860    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[18].carry_gen/carry_0[0]
+    SLICE_X38Y66         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396     9.256 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[18].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    10.040    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[24].carry_gen/carry_0[0]
+    SLICE_X38Y67         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    10.436 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[24].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    11.221    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[30].carry_gen/carry_0[0]
+    SLICE_X38Y68         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    11.617 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[30].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.793    12.410    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[36].carry_gen/carry_0[0]
+    SLICE_X38Y69         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    12.806 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[36].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.793    13.599    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[42].carry_gen/carry_0[0]
+    SLICE_X38Y70         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    13.995 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[42].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.793    14.789    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[48].carry_gen/carry_0[0]
+    SLICE_X38Y71         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    15.185 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[48].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    15.969    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[54].carry_gen/carry_0[0]
+    SLICE_X38Y72         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    16.365 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[54].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    17.149    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[60].carry_gen/carry_0[0]
+    SLICE_X38Y73         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    17.545 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[60].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    18.330    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[66].carry_gen/carry_0[0]
+    SLICE_X38Y74         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    18.726 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[66].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.849    19.575    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[72].carry_gen/carry_0[0]
+    SLICE_X38Y75         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    19.971 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[72].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    20.755    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[78].carry_gen/carry_0[0]
+    SLICE_X38Y76         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    21.151 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[78].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    21.936    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[84].carry_gen/carry_0[0]
+    SLICE_X38Y77         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    22.332 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[84].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    23.116    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[90].carry_gen/carry_0[0]
+    SLICE_X38Y78         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    23.512 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[90].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    24.297    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[96].carry_gen/carry_0[0]
+    SLICE_X38Y79         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    24.693 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[96].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    25.477    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[102].carry_gen/carry_0[0]
+    SLICE_X38Y80         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    25.873 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[102].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    26.658    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[108].carry_gen/carry_0[0]
+    SLICE_X38Y81         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    27.054 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[108].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    27.838    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[114].carry_gen/carry_0[0]
+    SLICE_X38Y82         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    28.234 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[114].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    29.019    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[120].carry_gen/carry_0[0]
+    SLICE_X38Y83         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    29.415 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[120].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    30.199    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[126].carry_gen/carry_0[0]
+    SLICE_X38Y84         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    30.595 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[126].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    31.380    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[132].carry_gen/carry_0[0]
+    SLICE_X38Y85         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    31.776 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[132].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.792    32.568    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[138].carry_gen/carry_0[0]
+    SLICE_X38Y86         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    32.964 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[138].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    33.748    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[144].carry_gen/carry_0[0]
+    SLICE_X38Y87         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    34.144 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[144].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    34.929    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[150].carry_gen/carry_0[0]
+    SLICE_X38Y88         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    35.325 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[150].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.790    36.115    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[156].carry_gen/carry_0[0]
+    SLICE_X38Y89         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    36.511 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[156].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.790    37.302    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[162].carry_gen/carry_0[0]
+    SLICE_X38Y90         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    37.698 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[162].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.834    38.532    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[168].carry_gen/carry_0[0]
+    SLICE_X38Y91         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    38.928 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[168].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.790    39.718    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[174].carry_gen/carry_0[0]
+    SLICE_X38Y92         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    40.114 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[174].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.790    40.904    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[180].carry_gen/carry_0[0]
+    SLICE_X38Y93         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    41.300 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[180].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    42.085    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[186].carry_gen/carry_0[0]
+    SLICE_X38Y94         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    42.481 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[186].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.790    43.271    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[192].carry_gen/carry_0[0]
+    SLICE_X38Y95         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    43.667 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[192].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.793    44.461    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[198].carry_gen/carry_0[0]
+    SLICE_X38Y96         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    44.857 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[198].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.790    45.647    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[204].carry_gen/carry_0[0]
+    SLICE_X38Y97         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    46.043 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[204].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.790    46.833    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[210].carry_gen/carry_0[0]
+    SLICE_X38Y98         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    47.229 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[210].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.784    48.014    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[216].carry_gen/carry_0[0]
+    SLICE_X38Y99         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    48.410 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[216].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.931    49.341    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[222].carry_gen/carry_0[0]
+    SLICE_X38Y100        CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    49.737 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[222].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.790    50.528    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[228].carry_gen/carry_0[0]
+    SLICE_X38Y101        CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    50.924 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[228].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.790    51.714    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[234].carry_gen/carry_0[0]
+    SLICE_X38Y102        CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    52.110 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[234].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.790    52.900    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[240].carry_gen/carry_0[0]
+    SLICE_X38Y103        CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    53.296 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[240].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.790    54.087    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[246].carry_gen/carry_0[0]
+    SLICE_X38Y104        CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396    54.483 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[246].carry_gen/carry/CO[3]
+                         net (fo=4, routed)           0.000    54.483    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[252].carry_gen/carry_0[0]
+    SLICE_X38Y105        CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.254    54.737 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk1[252].carry_gen/carry/CO[0]
+                         net (fo=2, routed)           0.412    55.149    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk2[252].adder_block/lut_c2/I4
+    SLICE_X41Y105        LUT5 (Prop_lut5_I4_O)        0.360    55.509 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/addr/genblk2[252].adder_block/lut_c2/LUT5/O
+                         net (fo=1, routed)           0.306    55.815    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/p_9_in[30]
+    SLICE_X40Y103        LUT6 (Prop_lut6_I5_O)        0.332    56.147 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/axi_rdata[30]_i_6/O
+                         net (fo=1, routed)           0.000    56.147    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/axi_rdata[30]_i_6_n_0
+    SLICE_X40Y103        MUXF7 (Prop_muxf7_I1_O)      0.245    56.392 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/axi_rdata_reg[30]_i_3/O
+                         net (fo=1, routed)           0.287    56.679    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/axi_rdata_reg[30]_i_3_n_0
+    SLICE_X43Y103        LUT6 (Prop_lut6_I3_O)        0.298    56.977 r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/axi_rdata[30]_i_1/O
+                         net (fo=1, routed)           0.000    56.977    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/reg_data_out[30]
+    SLICE_X43Y103        FDRE                                         r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/axi_rdata_reg[30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1182, routed)        1.653    12.832    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/s00_axi_aclk
+    SLICE_X43Y103        FDRE                                         r  design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/axi_rdata_reg[30]/C
+                         clock pessimism              0.129    12.961    
+                         clock uncertainty           -0.154    12.807    
+    SLICE_X43Y103        FDRE (Setup_fdre_C_D)        0.031    12.838    design_1_i/skip_adder_ip_0/inst/skip_adder_ip_v1_0_S00_AXI_inst/axi_rdata_reg[30]
+  -------------------------------------------------------------------
+                         required time                         12.838    
+                         arrival time                         -56.977    
+  -------------------------------------------------------------------
+                         slack                                -44.139    
+

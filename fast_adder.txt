@@ -1,0 +1,165 @@
+report_timing -max_paths 1
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 1 -nworst 1 -delay_type max -sort_by slack.
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (lin64) Build 3671981 Fri Oct 14 04:59:54 MDT 2022
+| Date         : Thu Sep  3 19:37:53 2026
+| Host         : csews189 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing -max_paths 1
+| Design       : design_1_wrapper
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.858ns  (required time - arrival time)
+  Source:                 design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/slv_reg7_reg[28]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/axi_rdata_reg[30]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.009ns  (logic 5.555ns (61.659%)  route 3.454ns (38.341%))
+  Logic Levels:           34  (CARRY4=29 LUT5=1 LUT6=3 MUXF7=1)
+  Clock Path Skew:        -0.058ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.658ns = ( 12.658 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.945ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1118, routed)        1.651     2.945    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/s00_axi_aclk
+    SLICE_X42Y93         FDRE                                         r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/slv_reg7_reg[28]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y93         FDRE (Prop_fdre_C_Q)         0.518     3.463 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/slv_reg7_reg[28]/Q
+                         net (fo=5, routed)           1.559     5.022    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[24].carry/LUT6_inst_3/I0
+    SLICE_X42Y79         LUT6 (Prop_lut6_I0_O)        0.124     5.146 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[24].carry/LUT6_inst_3/LUT6/O
+                         net (fo=1, routed)           0.000     5.146    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[24].carry/prop[2]
+    SLICE_X42Y79         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     5.526 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[24].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     5.526    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[32].carry/c_in
+    SLICE_X42Y80         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.643 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[32].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     5.643    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[40].carry/c_in
+    SLICE_X42Y81         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.760 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[40].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     5.760    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[48].carry/c_in
+    SLICE_X42Y82         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.877 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[48].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     5.877    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[56].carry/c_in
+    SLICE_X42Y83         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.994 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[56].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     5.994    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[64].carry/c_in
+    SLICE_X42Y84         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.111 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[64].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     6.111    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[72].carry/c_in
+    SLICE_X42Y85         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.228 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[72].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     6.228    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[80].carry/c_in
+    SLICE_X42Y86         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.345 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[80].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     6.345    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[88].carry/c_in
+    SLICE_X42Y87         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.462 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[88].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     6.462    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[96].carry/c_in
+    SLICE_X42Y88         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.579 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[96].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     6.579    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[104].carry/CARRY4_inst_0[0]
+    SLICE_X42Y89         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.696 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[104].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     6.696    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[112].carry/c_in
+    SLICE_X42Y90         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.813 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[112].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     6.813    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[120].carry/c_in
+    SLICE_X42Y91         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.930 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[120].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     6.930    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[128].carry/c_in
+    SLICE_X42Y92         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.047 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[128].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     7.047    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[136].carry/c_in
+    SLICE_X42Y93         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.164 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[136].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     7.164    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[144].carry/c_in
+    SLICE_X42Y94         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.281 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[144].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     7.281    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[152].carry/c_in
+    SLICE_X42Y95         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.398 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[152].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     7.398    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[160].carry/c_in
+    SLICE_X42Y96         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.515 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[160].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     7.515    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[168].carry/c_in
+    SLICE_X42Y97         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.632 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[168].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     7.632    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[176].carry/c_in
+    SLICE_X42Y98         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.749 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[176].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     7.749    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[184].carry/c_in
+    SLICE_X42Y99         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.866 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[184].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.001     7.866    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[192].carry/c_in
+    SLICE_X42Y100        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.983 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[192].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     7.983    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[200].carry/c_in
+    SLICE_X42Y101        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.100 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[200].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     8.100    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[208].carry/c_in
+    SLICE_X42Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.217 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[208].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     8.217    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[216].carry/c_in
+    SLICE_X42Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.334 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[216].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     8.334    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[224].carry/c_in
+    SLICE_X42Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.451 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[224].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     8.451    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[232].carry/c_in
+    SLICE_X42Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.568 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[232].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     8.568    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[240].carry/c_in
+    SLICE_X42Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.685 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[240].carry/CARRY4_inst/CO[3]
+                         net (fo=3, routed)           0.000     8.685    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[248].carry/c_in
+    SLICE_X42Y107        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     8.914 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/carry_gen[248].carry/CARRY4_inst/CO[2]
+                         net (fo=2, routed)           0.997     9.911    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/sum_gen[127].sum_mod/LUT6_inst_1/I4
+    SLICE_X38Y95         LUT5 (Prop_lut5_I4_O)        0.303    10.214 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr/sum_gen[127].sum_mod/LUT6_inst_1/LUT5/O
+                         net (fo=1, routed)           0.403    10.617    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/addr_n_1
+    SLICE_X37Y95         LUT6 (Prop_lut6_I3_O)        0.331    10.948 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/axi_rdata[30]_i_6/O
+                         net (fo=1, routed)           0.000    10.948    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/axi_rdata[30]_i_6_n_0
+    SLICE_X37Y95         MUXF7 (Prop_muxf7_I0_O)      0.212    11.160 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/axi_rdata_reg[30]_i_3/O
+                         net (fo=1, routed)           0.495    11.655    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/axi_rdata_reg[30]_i_3_n_0
+    SLICE_X36Y93         LUT6 (Prop_lut6_I1_O)        0.299    11.954 r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/axi_rdata[30]_i_1/O
+                         net (fo=1, routed)           0.000    11.954    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/reg_data_out[30]
+    SLICE_X36Y93         FDRE                                         r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/axi_rdata_reg[30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1118, routed)        1.479    12.658    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/s00_axi_aclk
+    SLICE_X36Y93         FDRE                                         r  design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/axi_rdata_reg[30]/C
+                         clock pessimism              0.229    12.887    
+                         clock uncertainty           -0.154    12.733    
+    SLICE_X36Y93         FDRE (Setup_fdre_C_D)        0.079    12.812    design_1_i/fast_adder_0/inst/fast_adder_v1_0_S00_AXI_inst/axi_rdata_reg[30]
+  -------------------------------------------------------------------
+                         required time                         12.812    
+                         arrival time                         -11.954    
+  -------------------------------------------------------------------
+                         slack                                  0.858    
+
